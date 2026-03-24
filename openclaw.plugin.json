@@ -1,0 +1,23 @@
+{
+  "id": "openclaw-amocrm",
+  "name": "AmoCRM",
+  "version": "1.0.0",
+  "description": "Интеграция с AmoCRM (Kommo): контакты, сделки, задачи, заметки, сообщения",
+  "entry": "src/index.ts",
+  "configSchema": {
+    "type": "object",
+    "properties": {
+      "subdomain": { "type": "string", "description": "Субдомен аккаунта AmoCRM" },
+      "clientId": { "type": "string" },
+      "clientSecret": { "type": "string" },
+      "accessToken": { "type": "string" },
+      "refreshToken": { "type": "string" },
+      "tokenExpiresAt": { "type": "number" },
+      "chatChannelId": { "type": "string", "description": "ID канала для Chats API" },
+      "chatChannelSecret": { "type": "string", "description": "Секрет канала для HMAC-SHA1" },
+      "dataDir": { "type": "string", "default": "data" },
+      "refreshIntervalHours": { "type": "number", "default": 12 }
+    },
+    "required": ["subdomain", "accessToken", "refreshToken"]
+  }
+}
